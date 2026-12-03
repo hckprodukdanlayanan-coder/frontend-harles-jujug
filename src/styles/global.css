@@ -1665,3 +1665,78 @@ body {
     box-shadow: 0 4px 18px rgba(0, 77, 76, .18);
   }
 }
+
+/* Final mobile type scale: readable sizes with a clear hierarchy. */
+@media (max-width: 767px) {
+  body {
+    font-size: 16px;
+  }
+
+  .hero h1 {
+    font-size: 36px !important;
+    line-height: 1.05;
+  }
+
+  .hero-subtitle {
+    font-size: 20px !important;
+    line-height: 1.3;
+  }
+
+  .hero-copy > p,
+  .intro-copy > p,
+  .section-heading p,
+  .benefit-layout > div:first-child p,
+  .service-card p,
+  .step-card p,
+  .rating-card > p {
+    font-size: 14px !important;
+    line-height: 1.6;
+  }
+
+  .services-section > .container > .section-heading h2,
+  .intro-section .intro-copy h2,
+  .how-section .section-heading h2,
+  .benefit-layout h2,
+  .rating-section .section-heading h2 {
+    font-size: 28px !important;
+    line-height: 1.15;
+  }
+
+  .services-section .service-category > h3 {
+    font-size: 18px !important;
+    line-height: 1.25;
+  }
+
+  .services-section .service-card h3,
+  .benefit-card h3,
+  .step-card h3 {
+    font-size: 17px !important;
+    line-height: 1.3;
+  }
+
+  .services-section .service-subtitle {
+    font-size: 12px !important;
+  }
+
+  .services-section .service-meta,
+  .services-section .service-number,
+  .rating-head small,
+  .served-by {
+    font-size: 11px !important;
+  }
+
+  .services-section .service-card .service-whatsapp,
+  .services-section .service-card .service-app-link,
+  .how-section .how-actions .pill-button,
+  .how-section .how-actions .outline-button {
+    font-size: 12px !important;
+  }
+
+  .footer p,
+  .footer-grid > div:not(:first-child) a,
+  .footer address a,
+  .footer address p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+}
