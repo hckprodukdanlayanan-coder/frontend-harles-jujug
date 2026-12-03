@@ -28,6 +28,11 @@ function applyMessageTemplate(template: string | undefined, fallback: string, va
     .replace(/(^|\n)\s*(?:\d+)?#/gm, '$1#')
     .replace(/[ \t]+$/gm, '')
     .replace(/\n{3,}/g, '\n\n')
+    .replace(/(^_[^\n]*_)\n(?!\n)/m, '$1\n\n')
+    .replace(/(#Maps:[^\n]*)\n(?!\n)/g, '$1\n\n')
+    .replace(/([^\n])\n(?=#Catatan:)/g, '$1\n\n')
+    .replace(/(#Catatan:[^\n]*)\n(?!\n)/g, '$1\n\n')
+    .replace(/(#Pembayaran:[^\n]*)\n(?!\n)/g, '$1\n\n')
     .trim()
 }
 function fieldConfig(fields: FormFieldConfig[] | undefined, key: string, label: string, placeholder: string, required = false) { const field = fields?.find((item) => item.key === key); return {label: field?.label || label, placeholder: field?.placeholder || placeholder, required: field?.required ?? required} }
