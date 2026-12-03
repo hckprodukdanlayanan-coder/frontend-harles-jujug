@@ -1,46 +1,59 @@
-# Astro Starter Kit: Basics
+# Frontend Harles Jujug
 
-```sh
-npm create astro@latest -- --template basics
+Landing page layanan Harles Jujug menggunakan Astro, React, TypeScript, Sanity CMS, dan CSS responsive.
+
+## Teknologi
+
+- Astro untuk halaman, routing, dan static build.
+- React untuk komponen interaktif di `src/components/LandingPage.tsx`.
+- TypeScript untuk type props dan data CMS.
+- Sanity untuk konten profil, layanan, rating, dan kontak.
+- Vercel untuk deployment production.
+
+## Menjalankan lokal
+
+```powershell
+npm install
+astro dev --background
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Buka `http://localhost:4321`. Kelola server menggunakan `astro dev status`, `astro dev logs`, dan `astro dev stop`.
 
-## 🚀 Project Structure
+## Build dan preview
 
-Inside of your Astro project, you'll see the following folders and files:
+```powershell
+npm run build
+npm run preview
+```
+
+Output production dibuat di folder `dist/`.
+
+## Struktur penting
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+src/pages/index.astro             Query Sanity dan entry page
+src/components/LandingPage.tsx    UI React dan form order
+src/lib/sanity.ts                 Client Sanity dan validasi URL
+src/styles/global.css             Styling desktop/mobile
+public/assets/                    Asset publik yang dipakai fallback
+vercel.json                       Header keamanan Vercel
+assets/                           Dokumentasi belajar lokal
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Deployment
 
-## 🧞 Commands
+Project terhubung ke Vercel. Deployment CLI:
 
-All commands are run from the root of the project, from a terminal:
+```powershell
+vercel login
+vercel link
+vercel --prod
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Custom domain dapat ditambahkan dari **Vercel → Project → Settings → Domains**.
 
-## 👀 Want to learn more?
+## Keamanan
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Header keamanan dikonfigurasi di `vercel.json`. Jangan commit file `.env`, token, secret, folder `.vercel`, atau output `dist/`. Konten CMS dirender melalui React sehingga text content di-escape, dan URL eksternal melewati allowlist di `src/lib/sanity.ts`.
+
+Dokumentasi pembelajaran lengkap tersedia di `assets/Panduan-Belajar-Harles-Jujug.doc`.
