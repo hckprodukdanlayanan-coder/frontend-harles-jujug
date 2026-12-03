@@ -1975,4 +1975,18 @@ body {
     padding: 11px 12px;
     font-size: 11px;
   }
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-block: 14px;
+    text-align: center;
+  }
+
+  .footer-bottom span {
+    display: block;
+    max-width: 100%;
+  }
 }
