@@ -23,7 +23,12 @@ function Button({children, href, light = false}: {children: ReactNode; href: str
 function Stars({count}: {count: number}) { return <span className="stars" aria-label={`${count} dari 5 bintang`}>{'*****'.slice(0, Math.min(5, Math.max(1, count)))}</span> }
 function applyMessageTemplate(template: string | undefined, fallback: string, values: Record<string, string>) {
   const message = template?.trim() ? template.replace(/\{([^}]+)\}/g, (_, key: string) => values[key] ?? '') : fallback
-  return message.replace(/(^|\n)\s*(?:\d+)?#/gm, '$1#')
+  return message
+    .replace(/\r\n?/g, '\n')
+    .replace(/(^|\n)\s*(?:\d+)?#/gm, '$1#')
+    .replace(/[ \t]+$/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
 }
 function fieldConfig(fields: FormFieldConfig[] | undefined, key: string, label: string, placeholder: string, required = false) { const field = fields?.find((item) => item.key === key); return {label: field?.label || label, placeholder: field?.placeholder || placeholder, required: field?.required ?? required} }
 type OrderFormKind = 'passenger' | 'jujug' | 'paketan' | 'resiki' | 'umbaih' | 'jaga'
