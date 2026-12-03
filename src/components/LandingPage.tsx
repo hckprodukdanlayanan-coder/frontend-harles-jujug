@@ -6,16 +6,33 @@ type SectionItem = {_key?: string; judul?: string; deskripsi?: string; ikon?: Im
 type FormFieldConfig = {key?: string; label?: string; placeholder?: string; required?: boolean}
 type ServiceConfig = {templatePesanWa?: string; whatsappTemplate?: string; formFields?: FormFieldConfig[]}
 export type RatingItem = {_key?: string; namaCustomer: string; namaDriver?: string; bintang: number; layananDigunakan?: string; ulasan: string; fotoCustomer?: ImageValue}
-export type LandingPageProps = {sanityData?: {profil?: {nama?: string; tagline?: string; judulHeroBesar?: string; judulHeroSedang?: string; judulHeroProfil?: string; deskripsi?: string; deskripsiProfil?: string; visi?: string; jamOperasional?: string; areaJangkauan?: string; teksOperasionalProfil?: string; teksAreaProfil?: string; alamatKantor?: string; logo?: ImageValue; logoHeader?: ImageValue; logoFooter?: ImageValue; gambarHero?: ImageValue; imageNoteTitle?: string; imageNoteSubtitle?: string; profileImageCaptionTitle?: string; profileImageCaptionSubtitle?: string; welcomeCardTitle?: string; welcomeCardDescription?: string; welcomeCardImage?: ImageValue; gambarProfil?: ImageValue}; layanan?: Array<{nama?: string; deskripsi?: string; subjudul?: string; metadata?: string; harga?: string; ikon?: ImageValue; logos?: ImageValue[]; kategori?: 'jujug' | 'rumah' | string; urutan?: number; status?: string; appText?: string; templatePesanWa?: string; whatsappTemplate?: string; formFields?: FormFieldConfig[]}>; ratings?: RatingItem[]; pengaturan?: {teksCta?: string; nomorWa?: string; whatsappLink?: string; linkPlayStore?: string; phoneDisplay?: string; phoneHref?: string; alamatKantor?: string; copyright?: string; taglineFooter?: string[]; keunggulan?: SectionItem[]; caraPesan?: SectionItem[]}; footer?: {email?: string; mapsLink?: string}}}
+export type LandingPageProps = {sanityData?: {profil?: {nama?: string; tagline?: string; judulHeroBesar?: string; judulHeroSedang?: string; judulHeroProfil?: string; deskripsi?: string; deskripsiProfil?: string; visi?: string; jamOperasional?: string; areaJangkauan?: string; teksOperasionalProfil?: string; teksAreaProfil?: string; alamatKantor?: string; logo?: ImageValue; logoHeader?: ImageValue; logoFooter?: ImageValue; gambarHero?: ImageValue; imageNoteTitle?: string; imageNoteSubtitle?: string; profileImageCaptionTitle?: string; profileImageCaptionSubtitle?: string; welcomeCardTitle?: string; welcomeCardDescription?: string; welcomeCardImage?: ImageValue; gambarProfil?: ImageValue}; layanan?: Array<{nama?: string; deskripsi?: string; subjudul?: string; metadata?: string; harga?: string; ikon?: ImageValue; logos?: ImageValue[]; kategori?: 'jujug' | 'rumah' | string; urutan?: number; status?: string; appText?: string; templatePesanWa?: string; whatsappTemplate?: string; formFields?: FormFieldConfig[]}>; ratings?: RatingItem[]; pengaturan?: {teksCta?: string; nomorWa?: string; whatsappLink?: string; whatsappMessage?: string; linkPlayStore?: string; phoneDisplay?: string; phoneHref?: string; alamatKantor?: string; copyright?: string; taglineFooter?: string[]; keunggulan?: SectionItem[]; caraPesan?: SectionItem[]}; footer?: {email?: string; mapsLink?: string}}}
 
 function imageUrl(image: ImageValue | undefined, width = 900) { try { return image?.asset ? urlFor(image).width(width).auto('format').url() : undefined } catch { return undefined } }
 const MAX_FORM_TEXT = 500
+const DEFAULT_WHATSAPP_MESSAGE = `Halo Admin Harles Jujug,
+
+Saya mengunjungi website Harles Jujug dan ingin mendapatkan informasi lebih lanjut mengenai layanan yang tersedia.
+
+Mohon bantuannya untuk memberikan informasi lebih lanjut.
+
+Terima kasih. 🙏`
 function cleanFormText(value: string, maxLength = MAX_FORM_TEXT) { return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').slice(0, maxLength) }
-function buildWhatsAppUrl(link: string | undefined, number: string | undefined) {
+function addWhatsAppMessage(link: string, message = DEFAULT_WHATSAPP_MESSAGE) {
+  try {
+    const url = new URL(link)
+    url.searchParams.set('text', message)
+    return url.toString()
+  } catch {
+    return `${link}${link.includes('?') ? '&' : '?'}text=${encodeURIComponent(message)}`
+  }
+}
+function buildWhatsAppUrl(link: string | undefined, number: string | undefined, message?: string) {
   const configured = safeExternalUrl(link, ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'])
-  if (configured) return configured
+  const whatsappMessage = message?.trim() || DEFAULT_WHATSAPP_MESSAGE
+  if (configured) return addWhatsAppMessage(configured, whatsappMessage)
   const digits = number?.replace(/\D/g, '').slice(0, 15)
-  return digits ? `https://wa.me/${digits}?text=` : ''
+  return digits ? addWhatsAppMessage(`https://wa.me/${digits}`, whatsappMessage) : ''
 }
 function WhatsAppIcon() { return <svg className="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15L2 22l5.17-1.31A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.13l-.3-.18-3.07.78.82-2.98-.2-.31A8 8 0 1 1 12 20Zm4.38-5.94c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.64-1.21-1.43-1.35-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.15 1.52.09.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z" /></svg> }
 function Logo({image}: {image?: ImageValue}) { const src = imageUrl(image, 240); return <img className="brand-image" src={src || '/assets/harles-jujug-logo.png'} alt="Harles Jujug" /> }
@@ -92,7 +109,7 @@ export function LandingPage({sanityData}: LandingPageProps) {
   const steps = settings?.caraPesan || []
   const ratings = sanityData?.ratings || []
   const wa = settings?.nomorWa?.replace(/\D/g, '').slice(0, 15)
-  const whatsappUrl = buildWhatsAppUrl(settings?.whatsappLink, wa)
+  const whatsappUrl = buildWhatsAppUrl(settings?.whatsappLink, wa, settings?.whatsappMessage)
   const heroImage = imageUrl(profil?.gambarHero, 1100)
   const profileImage = imageUrl(profil?.gambarProfil, 900)
   const welcomeCardImage = imageUrl(profil?.welcomeCardImage, 1000)

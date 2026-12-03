@@ -14,7 +14,7 @@ const HOME_QUERY = `{
   "advantages": *[_type == "advantage" && coalesce(isVisible, true)] | order(order asc, _createdAt asc){_key, name, description, icon, order, isVisible},
   "howToOrder": *[_type == "howToOrder"] | order(order asc, _createdAt asc){_key, stepNumber, title, description, order},
   "testimonials": *[_type == "testimonial" && coalesce(isVisible, true)] | order(_createdAt asc){_key, customerName, driverName, serviceName, comment, rating, isVisible},
-  "contact": *[_type == "contact"] | order(_updatedAt desc)[0]{whatsappNumber, whatsappLink, whatsappText, playStoreLink, playStoreText, facebookLink},
+  "contact": *[_type == "contact"] | order(_updatedAt desc)[0]{whatsappNumber, whatsappLink, whatsappMessage, whatsappText, playStoreLink, playStoreText, facebookLink},
   "siteIdentity": *[_type == "siteIdentity"] | order(_updatedAt desc)[0]{headerLogo, favicon{..., asset->{url}}},
   "footer": *[_type == "footer"] | order(_updatedAt desc)[0]{footerLogo, companyName, companyDescription, officeTitle, officeName, officeAddress, phone, email, mapsLink, copyrightText, copyrightYear},
 }`
@@ -56,6 +56,7 @@ const sanityData = {
     ...content.legacyPengaturan,
     nomorWa: content.contact?.whatsappNumber || content.legacyPengaturan?.nomorWa,
     whatsappLink: content.contact?.whatsappLink,
+    whatsappMessage: content.contact?.whatsappMessage,
     teksCta: content.contact?.whatsappText || content.hero?.whatsappText || content.legacyPengaturan?.teksCta,
     phoneHref: content.footer?.phone ? `tel:${content.footer.phone}` : content.legacyPengaturan?.phoneHref,
     phoneDisplay: content.footer?.phone || content.legacyPengaturan?.phoneDisplay,
