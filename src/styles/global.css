@@ -656,8 +656,9 @@ em { color: #087f79; font-style: normal; }
     margin-inline: 0 -17px;
     padding-right: 17px;
     overflow-x: auto;
-    overflow-y: hidden;
-    touch-action: pan-x;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
     scrollbar-width: none;
     scroll-snap-type: x mandatory;
   }
