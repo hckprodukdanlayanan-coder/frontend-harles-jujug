@@ -23,7 +23,7 @@ function Button({children, href, light = false}: {children: ReactNode; href: str
 function Stars({count}: {count: number}) { return <span className="stars" aria-label={`${count} dari 5 bintang`}>{'*****'.slice(0, Math.min(5, Math.max(1, count)))}</span> }
 function applyMessageTemplate(template: string | undefined, fallback: string, values: Record<string, string>) {
   const message = template?.trim() ? template.replace(/\{([^}]+)\}/g, (_, key: string) => values[key] ?? '') : fallback
-  return message.replace(/(^|\n)\s*(?:\d+)?#/gm, '$1')
+  return message.replace(/(^|\n)\s*(?:\d+)?#/gm, '$1#')
 }
 function fieldConfig(fields: FormFieldConfig[] | undefined, key: string, label: string, placeholder: string, required = false) { const field = fields?.find((item) => item.key === key); return {label: field?.label || label, placeholder: field?.placeholder || placeholder, required: field?.required ?? required} }
 type OrderFormKind = 'passenger' | 'jujug' | 'paketan' | 'resiki' | 'umbaih' | 'jaga'
@@ -42,7 +42,7 @@ function JujugOrderModal({whatsappUrl, onClose, config}: {whatsappUrl: string; o
   const submitOrder = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const orderLines = orders.split('\n').map((item) => item.trim()).filter(Boolean).map((item) => `- ${item}`).join('\n') || '-'
-    const fallbackMessage = `*JUJUG PESANAN*\n_{Layanan Belanja Makanan, Minuman & Barang}_\n\n#Penerima: ${recipient || '-'}\n#Alamat: ${address || '-'}\n#Maps: ${maps || '-'}\n\n1#Outlet: ${outlet || '-'}\n#Alamat: ${outletAddress || '-'}\n#Maps: ${outletMaps || '-'}\n#Daftar Pesanan:\n${orderLines}\n\n#Catatan: ${notes || '-'}\n#Pembayaran: ${payment}\n\nBy *HARLES JUJUG*`
+    const fallbackMessage = `*JUJUG PESANAN*\n_{Layanan Belanja Makanan, Minuman & Barang}_\n\n#Penerima: ${recipient || '-'}\n#Alamat: ${address || '-'}\n#Maps: ${maps || '-'}\n\n#Outlet: ${outlet || '-'}\n#Alamat: ${outletAddress || '-'}\n#Maps: ${outletMaps || '-'}\n\n#Daftar Pesanan:\n${orderLines}\n\n#Catatan: ${notes || '-'}\n\n#Pembayaran: ${payment}\n\nBy *HARLES JUJUG*`
     const message = cleanFormText(applyMessageTemplate(config?.whatsappTemplate || config?.templatePesanWa, fallbackMessage, {nama: recipient || '-', penerima: recipient || '-', alamat: address || '-', maps: maps || '-', outlet: outlet || '-', alamatOutlet: outletAddress || '-', mapsOutlet: outletMaps || '-', daftar: orderLines, catatan: notes || '-', pembayaran: payment, namaLayanan: 'Jujug Pesanan'}), 4000)
     const baseUrl = whatsappUrl.split('?')[0]
     if (baseUrl) window.open(`${baseUrl}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
@@ -151,7 +151,7 @@ function PassengerOrderModal({whatsappUrl, onClose, config}: {whatsappUrl: strin
 
   const submitOrder = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const fallbackMessage = ['*JUJUG PENUMPANG*', '_{Layanan Transportasi Penumpang}_', '', '#Nama: ' + (name || '-'), '', '#Alamat Jemput: ' + (pickupAddress || '-'), '#Maps: ' + (pickupMaps || '-'), '', '#Alamat Tujuan: ' + (destinationAddress || '-'), '#Maps: ' + (destinationMaps || '-'), '', '#Catatan: ' + (notes || '-'), '#Pembayaran: ' + payment, '', 'By *HARLES JUJUG*'].join('\n')
+    const fallbackMessage = ['*JUJUG PENUMPANG*', '_{Layanan Transportasi Penumpang}_', '', '#Nama: ' + (name || '-'), '', '#Alamat Jemput: ' + (pickupAddress || '-'), '#Maps: ' + (pickupMaps || '-'), '', '#Alamat Tujuan: ' + (destinationAddress || '-'), '#Maps: ' + (destinationMaps || '-'), '', '#Catatan: ' + (notes || '-'), '', '#Pembayaran: ' + payment, '', 'By *HARLES JUJUG*'].join('\n')
     const pickupCoordinate = coordinateValue(pickupMaps)
     const destinationCoordinate = coordinateValue(destinationMaps)
     const message = cleanFormText(applyMessageTemplate(config?.whatsappTemplate || config?.templatePesanWa, fallbackMessage.replace(pickupMaps || '-', pickupCoordinate).replace(destinationMaps || '-', destinationCoordinate), {nama: name || '-', alamatJemput: pickupAddress || '-', mapsJemput: pickupCoordinate || '-', alamatTujuan: destinationAddress || '-', mapsTujuan: destinationCoordinate || '-', catatan: notes || '-', pembayaran: payment, namaLayanan: 'Jujug Penumpang'}), 4000)
@@ -185,10 +185,10 @@ function ServiceOrderModal({kind, whatsappUrl, onClose, config: serviceConfig}: 
     event.preventDefault()
     const list = items.split('\n').map((item) => item.trim()).filter(Boolean).map((item) => '- ' + item).join('\n') || '- ....'
     let message = ''
-    if (kind === 'paketan') message = ['*JUJUG PAKETAN*', '_{Layanan Kirim Dokumen, Paket, Parcel, dll}_', '', '#Pengirim: ' + (name || '-'), '#Alamat: ' + (address || 'Jl.'), '#Maps: ' + (maps || '-'), '', '#Penerima: ' + (recipient || '-'), '#Alamat: ' + (recipientAddress || 'Jl.'), '#Maps: ' + (recipientMaps || '-'), '#Daftar:', list, '', '#Catatan: ' + (notes || '-'), '#Pembayaran: ' + payment, '', 'By *HARLES JUJUG*'].join('\n')
-    if (kind === 'resiki') message = ['*RESIKI*', '_{Layanan Kebersihan}_', '', '#Nama: ' + (name || '-'), '#Alamat: ' + (address || 'Jl.'), '#Maps: ' + (maps || '-'), '#Daftar:', list, '', '#Catatan: ' + (notes || '-'), '#Durasi waktu: ' + duration, '#Petugas: ' + staff, '#Pembayaran: ' + payment, '', 'By *HARLES JUJUG*'].join('\n')
+    if (kind === 'paketan') message = ['*JUJUG PAKETAN*', '_{Layanan Kirim Dokumen, Paket, Parcel, dll}_', '', '#Pengirim: ' + (name || '-'), '#Alamat: ' + (address || 'Jl.'), '#Maps: ' + (maps || '-'), '', '#Penerima: ' + (recipient || '-'), '#Alamat: ' + (recipientAddress || 'Jl.'), '#Maps: ' + (recipientMaps || '-'), '', '#Daftar:', list, '', '#Catatan: ' + (notes || '-'), '', '#Pembayaran: ' + payment, '', 'By *HARLES JUJUG*'].join('\n')
+    if (kind === 'resiki') message = ['*RESIKI*', '_{Layanan Kebersihan}_', '', '#Nama: ' + (name || '-'), '#Alamat: ' + (address || 'Jl.'), '#Maps: ' + (maps || '-'), '', '#Daftar:', list, '', '#Catatan: ' + (notes || '-'), '', '#Durasi waktu: ' + duration, '#Petugas: ' + staff, '', '#Pembayaran: ' + payment, '', 'By *HARLES JUJUG*'].join('\n')
     if (kind === 'umbaih') message = ['*UMBAIH*', '_{Layanan Binatu}_', '', '#Nama: ' + (name || '-'), '#Alamat: ' + (address || 'Jl.'), '#Maps: ' + (maps || '-'), '#Daftar:', list, '', '#Catatan: ' + (notes || '-'), '#Jenis: 🧺 (' + serviceType + ')', '#Petugas: ' + staff, '#Pembayaran: ' + payment, '', 'By *HARLES JUJUG*'].join('\n')
-    if (kind === 'jaga') message = ['*JAGA*', '_{Layanan Pendampingan & Keamanan}_', '', '#Nama: ' + (name || '-'), '#Alamat: ' + (address || 'Jl.'), '#Maps: ' + (maps || '-'), '#Daftar:', list, '', '#Catatan: ' + (notes || '-'), '#Jenis: ' + serviceType, '#Petugas: ' + staff, '#Pembayaran: ' + payment, '', 'By *HARLES JUJUG*'].join('\n')
+    if (kind === 'jaga') message = ['*JAGA*', '_{Layanan Pendampingan & Keamanan}_', '', '#Nama: ' + (name || '-'), '#Alamat: ' + (address || 'Jl.'), '#Maps: ' + (maps || '-'), '', '#Daftar:', list, '', '#Catatan: ' + (notes || '-'), '', '#Jenis: ' + serviceType, '#Petugas: ' + staff, '', '#Pembayaran: ' + payment, '', 'By *HARLES JUJUG*'].join('\n')
     const values = {nama: name || '-', alamat: address || 'Jl.', maps: maps || '-', penerima: recipient || '-', alamatPenerima: recipientAddress || 'Jl.', mapsPenerima: recipientMaps || '-', daftar: list, catatan: notes || '-', jenis: serviceType, petugas: staff, durasiWaktu: duration, pembayaran: payment, namaLayanan: kind}
     message = cleanFormText(applyMessageTemplate(serviceConfig?.whatsappTemplate || serviceConfig?.templatePesanWa, message, values), 4000)
     const baseUrl = whatsappUrl.split('?')[0]
