@@ -1794,3 +1794,185 @@ body {
     line-height: 1.55;
   }
 }
+
+/* Compact mobile layout: keep the hierarchy readable without oversized cards. */
+@media (max-width: 767px) {
+  body {
+    font-size: 14px;
+  }
+
+  .container {
+    width: min(100% - 32px, 600px);
+  }
+
+  .hero {
+    padding-block: 42px 48px;
+  }
+
+  .hero h1 {
+    font-size: 32px !important;
+  }
+
+  .hero-subtitle {
+    font-size: 18px !important;
+  }
+
+  .hero-copy > p,
+  .section-heading p,
+  .benefit-layout > div:first-child p,
+  .rating-card > p {
+    font-size: 13px !important;
+    line-height: 1.55;
+  }
+
+  .services-section,
+  .how-section,
+  .rating-section,
+  .benefits-section {
+    padding-block: 52px 58px;
+  }
+
+  .services-section > .container > .section-heading h2,
+  .how-section .section-heading h2,
+  .benefit-layout h2,
+  .rating-section .section-heading h2 {
+    font-size: 25px !important;
+  }
+
+  .services-section .service-category > h3 {
+    font-size: 17px !important;
+  }
+
+  .services-section .service-card {
+    min-height: 0;
+    padding: 18px 16px 16px;
+    border-radius: 15px;
+  }
+
+  .services-section .service-top {
+    min-height: 76px;
+  }
+
+  .services-section .service-image,
+  .services-section .service-image-placeholder {
+    width: 68px;
+    height: 68px;
+  }
+
+  .services-section .service-card h3 {
+    margin: 16px 0 5px;
+    font-size: 16px !important;
+  }
+
+  .services-section .service-subtitle {
+    font-size: 11px !important;
+  }
+
+  .services-section .service-card p {
+    min-height: 0;
+    margin-top: 8px;
+    font-size: 12px !important;
+    line-height: 1.5;
+  }
+
+  .services-section .service-meta,
+  .services-section .service-number {
+    font-size: 10px !important;
+  }
+
+  .services-section .service-actions {
+    gap: 6px;
+    padding-top: 16px;
+  }
+
+  .services-section .service-card .service-whatsapp,
+  .services-section .service-card .service-app-link {
+    min-height: 36px;
+    padding: 7px 6px;
+    font-size: 9px !important;
+  }
+
+  .how-section .steps-grid {
+    gap: 16px;
+  }
+
+  .how-section .step-card {
+    min-height: 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+
+  .how-section .step-card h3 {
+    margin: 12px 0 5px;
+    font-size: 15px !important;
+  }
+
+  .how-section .step-card p {
+    font-size: 12px !important;
+    line-height: 1.5;
+  }
+
+  .how-section .step-number {
+    font-size: 11px;
+  }
+
+  .how-section .how-actions .pill-button,
+  .how-section .how-actions .outline-button {
+    min-height: 44px;
+    padding: 11px 16px;
+    font-size: 12px !important;
+  }
+
+  .order-form-card {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .order-form-header h2 {
+    font-size: 20px;
+  }
+
+  .order-form-intro {
+    margin: 12px 0 16px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .order-form-card label,
+  .order-form-card legend {
+    font-size: 11px;
+  }
+
+  .order-form-card label {
+    gap: 5px;
+    margin-bottom: 11px;
+  }
+
+  .order-form-card input:not([type="radio"]),
+  .order-form-card textarea,
+  .order-form-card select {
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+
+  .order-form-grid > label {
+    margin-bottom: 11px;
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .order-form-actions {
+    gap: 8px;
+    margin-right: -16px;
+    margin-left: -16px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .order-form-submit,
+  .order-form-cancel {
+    padding: 11px 12px;
+    font-size: 11px;
+  }
+}
