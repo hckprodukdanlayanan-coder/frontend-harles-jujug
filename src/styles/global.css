@@ -1672,6 +1672,26 @@ body {
     font-size: 16px;
   }
 
+  .nav-whatsapp,
+  .nav-actions .pill-button,
+  .hero-actions .pill-button,
+  .hero-actions .outline-button,
+  .mobile-menu-links a,
+  .mobile-menu-actions .nav-whatsapp,
+  .mobile-menu-actions .pill-button {
+    font-size: 13px !important;
+  }
+
+  .hero-copy > .eyebrow,
+  .services-section > .container > .eyebrow,
+  .intro-copy .eyebrow,
+  .how-section .eyebrow,
+  .benefits-section > .eyebrow,
+  .rating-section .eyebrow {
+    font-size: 11px !important;
+    line-height: 1.35;
+  }
+
   .hero h1 {
     font-size: 36px !important;
     line-height: 1.05;
@@ -1730,6 +1750,40 @@ body {
   .how-section .how-actions .pill-button,
   .how-section .how-actions .outline-button {
     font-size: 12px !important;
+  }
+
+  .vision-card,
+  .profile-details span {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .vision-card b,
+  .profile-details b {
+    font-size: 13px;
+  }
+
+  .how-section .step-number {
+    font-size: 13px;
+  }
+
+  .rating-section .rating-head strong {
+    font-size: 16px;
+  }
+
+  .rating-section .stars {
+    font-size: 15px;
+  }
+
+  .footer h3,
+  .footer-company {
+    font-size: 15px !important;
+    line-height: 1.35;
+  }
+
+  .footer-bottom {
+    font-size: 11px;
+    line-height: 1.5;
   }
 
   .footer p,
