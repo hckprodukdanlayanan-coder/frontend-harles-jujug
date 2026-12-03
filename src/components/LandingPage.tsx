@@ -139,7 +139,11 @@ function MapCoordinateField({value, onChange, address, label = 'Maps'}: {value: 
 }
 
 function MapLink({value, address}: {value: string; address: string}) {
-  return <a className="order-map-link" href={mapUrl(value, address)} target="_blank" rel="noreferrer">Buka Maps</a>
+  const location = (value || address).trim()
+  const copyAndOpenMaps = () => {
+    if (location && navigator.clipboard) void navigator.clipboard.writeText(location).catch(() => undefined)
+  }
+  return <a className="order-map-link" href={mapUrl(value, address)} target="_blank" rel="noreferrer" onClick={copyAndOpenMaps}>Buka Maps dan Salin Lokasi</a>
 }
 
 function PassengerOrderModal({whatsappUrl, onClose, config}: {whatsappUrl: string; onClose: () => void; config?: ServiceConfig}) {
