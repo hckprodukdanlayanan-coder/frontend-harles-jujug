@@ -1,4 +1,4 @@
-import {useEffect, useState, type FormEvent, type ReactNode} from 'react'
+import {useEffect, useState, type ReactNode, type SubmitEvent} from 'react'
 import {safeExternalUrl, urlFor} from '../lib/sanity'
 
 type ImageValue = {_key?: string; _type?: string; asset?: {_ref?: string}; alt?: string}
@@ -49,7 +49,7 @@ function JujugOrderModal({whatsappUrl, onClose, config}: {whatsappUrl: string; o
   const [notes, setNotes] = useState('')
   const [payment, setPayment] = useState('Cash')
 
-  const submitOrder = (event: FormEvent<HTMLFormElement>) => {
+  const submitOrder = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const orderLines = orders.split('\n').map((item) => item.trim()).filter(Boolean).map((item) => `- ${item}`).join('\n') || '-'
     const fallbackMessage = `*JUJUG PESANAN*\n_{Layanan Belanja Makanan, Minuman & Barang}_\n\n#Penerima: ${recipient || '-'}\n#Alamat: ${address || '-'}\n#Maps: ${maps || '-'}\n\n#Outlet: ${outlet || '-'}\n#Alamat: ${outletAddress || '-'}\n#Maps: ${outletMaps || '-'}\n\n#Daftar Pesanan:\n${orderLines}\n\n#Catatan: ${notes || '-'}\n\n#Pembayaran: ${payment}\n\nBy *HARLES JUJUG*`
@@ -163,7 +163,7 @@ function PassengerOrderModal({whatsappUrl, onClose, config}: {whatsappUrl: strin
   const pickupField = fieldConfig(config?.formFields, 'alamatJemput', 'Alamat jemput', 'Jl. ...', true)
   const destinationField = fieldConfig(config?.formFields, 'alamatTujuan', 'Alamat tujuan', 'Jl. ...', true)
 
-  const submitOrder = (event: FormEvent<HTMLFormElement>) => {
+  const submitOrder = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const fallbackMessage = ['*JUJUG PENUMPANG*', '_{Layanan Transportasi Penumpang}_', '', '#Nama: ' + (name || '-'), '', '#Alamat Jemput: ' + (pickupAddress || '-'), '#Maps: ' + (pickupMaps || '-'), '', '#Alamat Tujuan: ' + (destinationAddress || '-'), '#Maps: ' + (destinationMaps || '-'), '', '#Catatan: ' + (notes || '-'), '', '#Pembayaran: ' + payment, '', 'By *HARLES JUJUG*'].join('\n')
     const pickupCoordinate = coordinateValue(pickupMaps)
@@ -195,7 +195,7 @@ function ServiceOrderModal({kind, whatsappUrl, onClose, config: serviceConfig}: 
   const [staff, setStaff] = useState('Bebas')
   const [serviceType, setServiceType] = useState(kind === 'jaga' ? 'Pendampingan' : 'Pakaian')
 
-  const submitOrder = (event: FormEvent<HTMLFormElement>) => {
+  const submitOrder = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const list = items.split('\n').map((item) => item.trim()).filter(Boolean).map((item) => '- ' + item).join('\n') || '- ....'
     let message = ''

@@ -28,6 +28,18 @@ npm run preview
 
 Output production dibuat di folder `dist/`.
 
+## Testing
+
+```powershell
+npm run check       # validasi Astro dan TypeScript
+npm run test        # unit test Vitest
+npm run build
+npm run test:e2e    # E2E Playwright pada desktop dan mobile
+npm audit --omit=dev
+```
+
+Playwright menjalankan test terhadap hasil `dist/` melalui `astro preview`. Browser Playwright perlu dipasang sekali dengan `npx playwright install chromium`.
+
 ## Struktur penting
 
 ```text
