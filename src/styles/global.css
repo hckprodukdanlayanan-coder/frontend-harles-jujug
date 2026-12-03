@@ -1916,6 +1916,31 @@ body {
     font-size: 11px;
   }
 
+  .benefit-layout {
+    gap: 18px;
+  }
+
+  .benefit-layout .benefit-grid {
+    gap: 10px;
+  }
+
+  .benefit-layout .benefit-card {
+    min-height: 0;
+    padding: 16px 14px;
+    border-radius: 13px;
+  }
+
+  .benefit-card h3 {
+    margin-bottom: 6px;
+    font-size: 15px !important;
+    line-height: 1.25;
+  }
+
+  .benefit-card p {
+    font-size: 11px !important;
+    line-height: 1.5;
+  }
+
   .how-section .how-actions .pill-button,
   .how-section .how-actions .outline-button {
     min-height: 44px;
