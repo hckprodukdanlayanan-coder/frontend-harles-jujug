@@ -157,8 +157,8 @@ em { color: #087f79; font-style: normal; }
 .hero h1 > .hero-title-line { display: block; }
 .hero h1 .hero-accent, .hero h1 .hero-j-accent { display: inline; }
 .hero h1 .hero-j-accent { color: #4ce0d2 !important; -webkit-text-stroke-color: #4ce0d2; }
-.hero h1.hero-title-image { max-width: 340px; line-height: 0; }
-.hero-title-image img { display: block; width: 100%; height: auto; }
+.hero h1.hero-title-image { max-width: 340px; aspect-ratio: 2.09; overflow: hidden; line-height: 0; }
+.hero-title-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-subtitle { margin: 0 0 16px; color: #fff; font-size: clamp(20px, 2vw, 27px); font-weight: 800; line-height: 1.35; letter-spacing: -.045em; }
 .hero-copy > p { max-width: 530px; font-size: 15px; line-height: 1.55; }
 .hero-visual { min-height: 510px; padding: 0 20px 18px 0; }
