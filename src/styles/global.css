@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url('https://db.onlinewebfonts.com/c/864a95e7eadca463fd7b7f60ee7ed0ae?family=Franxurter');
 @import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
 
 :root { font-family: 'Plus Jakarta Sans', sans-serif; color: #075957; background: #f7fbfa; font-synthesis: none; }
@@ -152,12 +153,10 @@ em { color: #087f79; font-style: normal; }
 .hero { min-height: 585px; padding-block: 54px 42px; }
 .hero h1 { max-width: 570px; margin: 18px 0 20px; font-family: 'Varela Round', 'Plus Jakarta Sans', sans-serif; font-size: clamp(54px, 5.3vw, 78px); font-weight: 700; line-height: .9; letter-spacing: -.045em; }
 .hero h1 span { display: block; }
-.hero h1 .hero-accent { color: #f9ed23; font-family: 'Frankfurter', 'Varela Round', 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -.015em; -webkit-text-stroke: .7px currentColor; }
+.hero h1 .hero-accent { color: #f9ed23; font-family: 'Franxurter', 'Varela Round', 'Plus Jakarta Sans', sans-serif; font-weight: 400; letter-spacing: -.015em; -webkit-text-stroke: .7px currentColor; }
 .hero h1 > .hero-title-line { display: block; }
 .hero h1 .hero-accent, .hero h1 .hero-j-accent { display: inline; }
 .hero h1 .hero-j-accent { color: #4ce0d2 !important; -webkit-text-stroke-color: #4ce0d2; }
-.hero h1 .hero-wordmark { display: inline-block; width: 2.45em; height: .92em; margin-left: -.04em; overflow: hidden; vertical-align: -.04em; }
-.hero h1 .hero-wordmark img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-subtitle { margin: 0 0 16px; color: #fff; font-size: clamp(20px, 2vw, 27px); font-weight: 800; line-height: 1.35; letter-spacing: -.045em; }
 .hero-copy > p { max-width: 530px; font-size: 15px; line-height: 1.55; }
 .hero-visual { min-height: 510px; padding: 0 20px 18px 0; }
