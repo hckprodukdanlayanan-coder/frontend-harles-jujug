@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
 
 :root { font-family: 'Plus Jakarta Sans', sans-serif; color: #075957; background: #f7fbfa; font-synthesis: none; }
 * { box-sizing: border-box; }
@@ -151,7 +152,7 @@ em { color: #087f79; font-style: normal; }
 .hero { min-height: 585px; padding-block: 54px 42px; }
 .hero h1 { max-width: 570px; margin: 18px 0 20px; font-size: clamp(54px, 5.3vw, 78px); font-weight: 800; line-height: .96; letter-spacing: -.075em; }
 .hero h1 span { display: block; }
-.hero h1 .hero-accent { color: #f9ed23; }
+.hero h1 .hero-accent { color: #f9ed23; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; font-weight: 600; letter-spacing: -.04em; }
 .hero h1 > .hero-title-line { display: block; }
 .hero h1 .hero-accent, .hero h1 .hero-j-accent { display: inline; }
 .hero h1 .hero-j-accent { color: #4ce0d2 !important; }
