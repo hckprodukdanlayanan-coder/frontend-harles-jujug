@@ -201,8 +201,8 @@ em { color: #087f79; font-style: normal; }
   .service-category > h3 { display: inline-flex; align-items: baseline; gap: 18px; margin-bottom: 14px; font-size: 17px; }
   .service-category > h3::before { content: '01'; color: #007978; font-size: 10px; letter-spacing: .08em; }
   .service-category + .service-category > h3::before { content: '02'; }
-  .service-category > h3::after { content: 'Ke mana pun, apa pun urusannya.'; color: #64817d; font-size: 10px; font-weight: 400; }
-  .service-category + .service-category > h3::after { content: 'Rumah terawat, hati lebih nyaman.'; }
+  .service-category > h3::after { content: 'Antar-Jemput & Pengiriman'; color: #64817d; font-size: 10px; font-weight: 400; }
+  .service-category + .service-category > h3::after { content: 'Kebersihan, Cucian & Penjagaan'; }
   .service-grid { gap: 14px; }
   .service-card { min-height: 260px; padding: 20px 17px 16px; border-radius: 16px; }
   .service-top { min-height: 58px; }
