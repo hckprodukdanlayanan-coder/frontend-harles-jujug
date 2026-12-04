@@ -1,11 +1,10 @@
 @import "tailwindcss";
-@import url('https://db.onlinewebfonts.com/c/864a95e7eadca463fd7b7f60ee7ed0ae?family=Franxurter');
 @import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
 
 @font-face {
   font-family: 'Franxurter';
-  src: url('https://db.onlinewebfonts.com/t/864a95e7eadca463fd7b7f60ee7ed0ae.woff2') format('woff2'),
-       url('https://db.onlinewebfonts.com/t/864a95e7eadca463fd7b7f60ee7ed0ae.woff') format('woff');
+  src: url('/fonts/Franxurter.woff2') format('woff2'),
+       url('/fonts/Franxurter.woff') format('woff');
   font-display: swap;
 }
 
