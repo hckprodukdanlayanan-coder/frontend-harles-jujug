@@ -14,7 +14,7 @@ const HOME_QUERY = `{
   "advantages": *[_type == "advantage" && coalesce(isVisible, true)] | order(order asc, _createdAt asc){_key, name, description, icon, order, isVisible},
   "howToOrder": *[_type == "howToOrder"] | order(order asc, _createdAt asc){_key, stepNumber, title, description, order},
   "testimonials": *[_type == "testimonial" && coalesce(isVisible, true)] | order(_createdAt asc){_key, customerName, driverName, serviceName, comment, rating, isVisible},
-  "contact": *[_type == "contact"] | order(_updatedAt desc)[0]{whatsappNumber, whatsappLink, whatsappMessage, whatsappText, playStoreLink, playStoreText, facebookLink},
+  "contact": *[_type == "contact"] | order(_updatedAt desc)[0]{whatsappNumber, whatsappLink, whatsappMessage, whatsappText, officeAddress, operatingHours, playStoreLink, playStoreText, facebookLink},
   "siteIdentity": *[_type == "siteIdentity"] | order(_updatedAt desc)[0]{headerLogo, favicon{..., asset->{url}}},
   "footer": *[_type == "footer"] | order(_updatedAt desc)[0]{footerLogo, companyName, companyDescription, officeTitle, officeName, officeAddress, phone, email, mapsLink, copyrightText, copyrightYear},
 }`
@@ -63,7 +63,8 @@ const sanityData = {
     linkPlayStore: content.contact?.playStoreLink || content.legacyPengaturan?.linkPlayStore,
     keunggulan: content.advantages?.length ? content.advantages.map((item: any) => ({...item, judul: item.name, deskripsi: item.description})) : content.legacyPengaturan?.keunggulan,
     caraPesan: content.howToOrder?.length ? content.howToOrder.map((item: any) => ({...item, judul: item.title, deskripsi: item.description})) : content.legacyPengaturan?.caraPesan,
-    alamatKantor: content.footer?.officeAddress || content.legacyPengaturan?.alamatKantor,
+    alamatKantor: content.contact?.officeAddress || content.footer?.officeAddress || content.legacyPengaturan?.alamatKantor,
+    operatingHours: content.contact?.operatingHours || content.legacyProfil?.jamOperasional || '',
     copyright: content.footer?.copyrightText || content.legacyPengaturan?.copyright,
     taglineFooter: content.footer?.companyDescription ? [content.footer.companyDescription] : content.legacyPengaturan?.taglineFooter,
   },

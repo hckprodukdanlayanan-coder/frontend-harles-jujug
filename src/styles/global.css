@@ -97,6 +97,7 @@ em { color: #087f79; font-style: normal; }
 .footer-company { margin: 10px 0 3px !important; color: #fff !important; font-size: 13px !important; }
 .footer address { margin: 0; font-style: normal; }
 .footer address p { margin: 10px 0 8px; }
+.footer address .footer-hours { margin-top: 0; }
 .floating-chat { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: flex; align-items: center; gap: 8px; padding: 13px 17px; border-radius: 999px; background: #f9ed23; color: #004d4c; box-shadow: 0 5px 16px #00332e2e; font-size: 12px; transition: transform .2s; }
 .floating-chat:hover { transform: translateY(-3px); }
 .floating-chat span { font-size: 22px; }
