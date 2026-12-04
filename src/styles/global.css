@@ -156,7 +156,7 @@ em { color: #087f79; font-style: normal; }
 .hero h1 > .hero-title-line { display: block; }
 .hero h1 .hero-accent, .hero h1 .hero-j-accent { display: inline; }
 .hero h1 .hero-j-accent { color: #4ce0d2 !important; -webkit-text-stroke-color: #4ce0d2; }
-.hero h1 .hero-wordmark { display: inline-block; width: 2.35em; height: .9em; margin-left: .08em; overflow: hidden; vertical-align: -.08em; }
+.hero h1 .hero-wordmark { display: inline-block; width: 2.25em; height: .86em; margin-left: .03em; overflow: hidden; vertical-align: -.025em; }
 .hero h1 .hero-wordmark img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-subtitle { margin: 0 0 16px; color: #fff; font-size: clamp(20px, 2vw, 27px); font-weight: 800; line-height: 1.35; letter-spacing: -.045em; }
 .hero-copy > p { max-width: 530px; font-size: 15px; line-height: 1.55; }
