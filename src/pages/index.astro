@@ -5,12 +5,12 @@ import '../styles/global.css'
 
 const HOME_QUERY = `{
   "legacyProfil": *[_type == "profil"] | order(_updatedAt desc)[0]{nama, tagline, judulHeroBesar, judulHeroSedang, judulHeroProfil, deskripsi, deskripsiProfil, visi, jamOperasional, areaJangkauan, teksOperasionalProfil, teksAreaProfil, alamatKantor, logo, logoHeader, logoFooter, gambarHero, gambarProfil},
-  "legacyPengaturan": *[_type == "pengaturan"] | order(_updatedAt desc)[0]{nomorWa, phoneDisplay, phoneHref, alamatKantor, copyright, taglineFooter, keunggulan[]{_key, judul, deskripsi}, caraPesan[]{_key, judul, deskripsi}},
+  "legacyPengaturan": *[_type == "pengaturan"] | order(_updatedAt desc)[0]{nomorWa, phoneDisplay, phoneHref, alamatKantor, copyright, labelMitra, taglineFooter, keunggulan[]{_key, judul, deskripsi}, caraPesan[]{_key, judul, deskripsi}},
   "legacyLayanan": *[_type == "layanan" && coalesce(status, "aktif") == "aktif"] | order(urutan asc, _createdAt asc){_key, nama, deskripsi, templatePesanWa, formFields[]{_key, key, label, placeholder, required}, subjudul, metadata, harga, ikon, foto, urutan, status},
   "legacyRatings": *[_type == "rating" && coalesce(status, "tampil") == "tampil"] | order(urutan asc, _createdAt asc){_key, namaCustomer, namaDriver, bintang, layananDigunakan, ulasan, status, urutan},
   "hero": *[_type == "hero"] | order(_updatedAt desc)[0]{label, title, highlightTitle, description, heroImage, imageNoteTitle, imageNoteSubtitle, profileImageCaptionTitle, profileImageCaptionSubtitle, welcomeCardTitle, welcomeCardDescription, welcomeCardImage, whatsappText, playStoreText},
   "about": *[_type == "about"] | order(_updatedAt desc)[0]{title, description, officeImage, visionDescription, openingHours, serviceArea},
-  "services": *[_type == "service" && coalesce(isVisible, true)] | order(order asc, _createdAt asc){_key, name, category, description, additionalInfo, icon, icons, appText, whatsappTemplate, formFields[]{_key, key, label, placeholder, required}, order, isVisible},
+  "services": *[_type == "service" && coalesce(isVisible, true)] | order(order asc, _createdAt asc){_key, name, category, description, additionalInfo, icon, icons, appText, whatsappTemplate, vehicleOptions, formFields[]{_key, key, label, placeholder, required}, order, isVisible},
   "advantages": *[_type == "advantage" && coalesce(isVisible, true)] | order(order asc, _createdAt asc){_key, name, description, icon, order, isVisible},
   "howToOrder": *[_type == "howToOrder"] | order(order asc, _createdAt asc){_key, stepNumber, title, description, order},
   "testimonials": *[_type == "testimonial" && coalesce(isVisible, true)] | order(_createdAt asc){_key, customerName, driverName, serviceName, comment, rating, isVisible},
