@@ -148,6 +148,11 @@ function coordinateValue(value: string) {
 }
 
 function MapCoordinateField({value, onChange, address, label = 'Maps'}: {value: string; onChange: (value: string) => void; address: string; label?: string}) {
+  const [showVehicle, setShowVehicle] = useState(label === 'Maps tujuan')
+  useEffect(() => {
+    if (label === 'Maps tujuan') return
+    if (label === 'Maps penerima') setShowVehicle(document.querySelector('.order-form-card .eyebrow')?.textContent === 'Jujug Paketan')
+  }, [label])
   const useCurrentLocation = () => {
     if (!navigator.geolocation) return
     navigator.geolocation.getCurrentPosition(
@@ -156,7 +161,6 @@ function MapCoordinateField({value, onChange, address, label = 'Maps'}: {value: 
       {enableHighAccuracy: true, maximumAge: 0, timeout: 10000},
     )
   }
-  const showVehicle = label === 'Maps tujuan' || (label === 'Maps penerima' && typeof document !== 'undefined' && document.querySelector('.order-form-card .eyebrow')?.textContent === 'Jujug Paketan')
   return <label>{label}<input value={value} onChange={(event) => onChange(cleanFormText(event.target.value))} placeholder="Tempel link Maps atau koordinat" maxLength={MAX_FORM_TEXT} /><span className="order-map-actions"><button type="button" onClick={useCurrentLocation}>Ambil Titik Lokasi</button><MapLink value={value} address={address} /></span>{showVehicle ? <VehicleField value="Motor" onChange={() => undefined} /> : null}</label>
 }
 
