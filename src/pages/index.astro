@@ -25,7 +25,7 @@ const sanityData = {
     ...content.legacyProfil,
     tagline: content.hero?.label || content.legacyProfil?.tagline,
     judulHeroBesar: content.hero?.title || content.legacyProfil?.judulHeroBesar,
-    judulHeroSedang: content.hero?.highlightTitle || content.legacyProfil?.judulHeroSedang,
+    judulHeroSedang: content.hero?.highlightTitle ?? '',
     deskripsi: content.hero?.description || content.legacyProfil?.deskripsi,
     gambarHero: content.hero?.heroImage || content.legacyProfil?.gambarHero,
     imageNoteTitle: content.hero?.imageNoteTitle,
