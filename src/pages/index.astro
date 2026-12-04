@@ -13,7 +13,7 @@ const HOME_QUERY = `{
   "services": *[_type == "service" && coalesce(isVisible, true)] | order(order asc, _createdAt asc){_key, name, category, description, additionalInfo, icon, icons, appText, whatsappTemplate, vehicleOptions, formFields[]{_key, key, label, placeholder, required}, order, isVisible},
   "advantages": *[_type == "advantage" && coalesce(isVisible, true)] | order(order asc, _createdAt asc){_key, name, description, icon, order, isVisible},
   "howToOrder": *[_type == "howToOrder"] | order(order asc, _createdAt asc){_key, stepNumber, title, description, order},
-  "testimonials": *[_type == "testimonial" && coalesce(isVisible, true)] | order(_createdAt asc){_key, customerName, driverName, serviceName, comment, rating, isVisible},
+  "testimonials": *[_type == "testimonial" && coalesce(isVisible, true)] | order(_createdAt asc){_key, customerName, driverName, labelMitra, serviceName, comment, rating, isVisible},
   "contact": *[_type == "contact"] | order(_updatedAt desc)[0]{whatsappNumber, whatsappLink, whatsappMessage, whatsappText, officeAddress, operatingHours, playStoreLink, playStoreText, facebookLink},
   "siteIdentity": *[_type == "siteIdentity"] | order(_updatedAt desc)[0]{headerLogo, favicon{..., asset->{url}}},
   "footer": *[_type == "footer"] | order(_updatedAt desc)[0]{footerLogo, companyName, companyDescription, officeTitle, officeName, officeAddress, operatingHours, phone, email, mapsLink, copyrightText, copyrightYear},
@@ -50,7 +50,7 @@ const sanityData = {
     ? content.services.map((item: any) => ({...item, nama: item.name, kategori: item.category, deskripsi: item.description, metadata: item.additionalInfo, ikon: item.icon, logos: item.icons, appText: item.appText}))
     : content.legacyLayanan,
   ratings: content.testimonials?.length
-    ? content.testimonials.map((item: any) => ({...item, namaCustomer: item.customerName, namaDriver: item.driverName, layananDigunakan: item.serviceName, ulasan: item.comment, bintang: item.rating}))
+    ? content.testimonials.map((item: any) => ({...item, namaCustomer: item.customerName, namaDriver: item.driverName, labelMitra: item.labelMitra, layananDigunakan: item.serviceName, ulasan: item.comment, bintang: item.rating}))
     : content.legacyRatings,
   pengaturan: {
     ...content.legacyPengaturan,
