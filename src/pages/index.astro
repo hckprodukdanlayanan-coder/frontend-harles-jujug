@@ -1,6 +1,6 @@
 ---
-import {LandingPage} from '../components/LandingPage'
-import {safeSanityAssetUrl, sanityClient} from '../lib/sanity'
+import { LandingPage } from '../components/LandingPage'
+import { safeSanityAssetUrl, sanityClient } from '../lib/sanity'
 import '../styles/global.css'
 
 const HOME_QUERY = `{
@@ -20,56 +20,103 @@ const HOME_QUERY = `{
 }`
 
 const content = await sanityClient.fetch(HOME_QUERY)
+const {
+  about,
+  advantages,
+  contact,
+  footer,
+  hero,
+  howToOrder,
+  legacyPengaturan,
+  legacyProfil,
+  legacyLayanan,
+  legacyRatings,
+  services,
+  siteIdentity,
+  testimonials,
+} = content
+
+const mapService = (item: any) => ({
+  ...item,
+  nama: item.name,
+  kategori: item.category,
+  deskripsi: item.description,
+  metadata: item.additionalInfo,
+  ikon: item.icon,
+  logos: item.icons,
+  appText: item.appText,
+})
+
+const mapTestimonial = (item: any) => ({
+  ...item,
+  namaCustomer: item.customerName,
+  namaDriver: item.driverName,
+  labelMitra: item.labelMitra,
+  layananDigunakan: item.serviceName,
+  ulasan: item.comment,
+  bintang: item.rating,
+})
+
+const mapAdvantage = (item: any) => ({
+  ...item,
+  judul: item.name,
+  deskripsi: item.description,
+})
+
+const mapHowToOrderStep = (item: any) => ({
+  ...item,
+  judul: item.title,
+  deskripsi: item.description,
+})
+
 const sanityData = {
   profil: {
-    ...content.legacyProfil,
-    tagline: content.hero?.label || content.legacyProfil?.tagline,
-    judulHeroBesar: content.hero?.title || content.legacyProfil?.judulHeroBesar,
-    judulHeroSedang: content.hero?.highlightTitle ?? '',
-    deskripsi: content.hero?.description || content.legacyProfil?.deskripsi,
-    gambarHero: content.hero?.heroImage || content.legacyProfil?.gambarHero,
-    imageNoteTitle: content.hero?.imageNoteTitle,
-    imageNoteSubtitle: content.hero?.imageNoteSubtitle,
-    profileImageCaptionTitle: content.hero?.profileImageCaptionTitle,
-    profileImageCaptionSubtitle: content.hero?.profileImageCaptionSubtitle,
-    welcomeCardTitle: content.hero?.welcomeCardTitle,
-    welcomeCardDescription: content.hero?.welcomeCardDescription,
-    welcomeCardImage: content.hero?.welcomeCardImage,
-    judulHeroProfil: content.about?.title || content.legacyProfil?.judulHeroProfil,
-    deskripsiProfil: content.about?.description || content.legacyProfil?.deskripsiProfil,
-    visi: content.about?.visionDescription || content.legacyProfil?.visi,
-    teksOperasionalProfil: content.about?.openingHours || content.legacyProfil?.teksOperasionalProfil,
-    teksAreaProfil: content.about?.serviceArea || content.legacyProfil?.teksAreaProfil,
-    gambarProfil: content.about?.officeImage || content.legacyProfil?.gambarProfil,
-    logoHeader: content.siteIdentity?.headerLogo || content.legacyProfil?.logoHeader,
-    logoFooter: content.footer?.footerLogo || content.legacyProfil?.logoFooter,
-    nama: content.footer?.companyName || content.legacyProfil?.nama,
-    alamatKantor: content.footer?.officeAddress || content.legacyProfil?.alamatKantor,
+    ...legacyProfil,
+    tagline: hero?.label || legacyProfil?.tagline,
+    judulHeroBesar: hero?.title || legacyProfil?.judulHeroBesar,
+    judulHeroSedang: hero?.highlightTitle ?? '',
+    deskripsi: hero?.description || legacyProfil?.deskripsi,
+    gambarHero: hero?.heroImage || legacyProfil?.gambarHero,
+    imageNoteTitle: hero?.imageNoteTitle,
+    imageNoteSubtitle: hero?.imageNoteSubtitle,
+    profileImageCaptionTitle: hero?.profileImageCaptionTitle,
+    profileImageCaptionSubtitle: hero?.profileImageCaptionSubtitle,
+    welcomeCardTitle: hero?.welcomeCardTitle,
+    welcomeCardDescription: hero?.welcomeCardDescription,
+    welcomeCardImage: hero?.welcomeCardImage,
+    judulHeroProfil: about?.title || legacyProfil?.judulHeroProfil,
+    deskripsiProfil: about?.description || legacyProfil?.deskripsiProfil,
+    visi: about?.visionDescription || legacyProfil?.visi,
+    teksOperasionalProfil: about?.openingHours || legacyProfil?.teksOperasionalProfil,
+    teksAreaProfil: about?.serviceArea || legacyProfil?.teksAreaProfil,
+    gambarProfil: about?.officeImage || legacyProfil?.gambarProfil,
+    logoHeader: siteIdentity?.headerLogo || legacyProfil?.logoHeader,
+    logoFooter: footer?.footerLogo || legacyProfil?.logoFooter,
+    nama: footer?.companyName || legacyProfil?.nama,
+    alamatKantor: footer?.officeAddress || legacyProfil?.alamatKantor,
   },
-  layanan: content.services?.length
-    ? content.services.map((item: any) => ({...item, nama: item.name, kategori: item.category, deskripsi: item.description, metadata: item.additionalInfo, ikon: item.icon, logos: item.icons, appText: item.appText}))
-    : content.legacyLayanan,
-  ratings: content.testimonials?.length
-    ? content.testimonials.map((item: any) => ({...item, namaCustomer: item.customerName, namaDriver: item.driverName, labelMitra: item.labelMitra, layananDigunakan: item.serviceName, ulasan: item.comment, bintang: item.rating}))
-    : content.legacyRatings,
+  layanan: services?.length ? services.map(mapService) : legacyLayanan,
+  ratings: testimonials?.length ? testimonials.map(mapTestimonial) : legacyRatings,
   pengaturan: {
-    ...content.legacyPengaturan,
-    nomorWa: content.contact?.whatsappNumber || content.legacyPengaturan?.nomorWa,
-    whatsappLink: content.contact?.whatsappLink,
-    whatsappMessage: content.contact?.whatsappMessage,
-    teksCta: content.contact?.whatsappText || content.hero?.whatsappText || content.legacyPengaturan?.teksCta,
-    phoneHref: content.footer?.phone ? `tel:${content.footer.phone}` : content.legacyPengaturan?.phoneHref,
-    phoneDisplay: content.footer?.phone || content.legacyPengaturan?.phoneDisplay,
-    linkPlayStore: content.contact?.playStoreLink || content.legacyPengaturan?.linkPlayStore,
-    keunggulan: content.advantages?.length ? content.advantages.map((item: any) => ({...item, judul: item.name, deskripsi: item.description})) : content.legacyPengaturan?.keunggulan,
-    caraPesan: content.howToOrder?.length ? content.howToOrder.map((item: any) => ({...item, judul: item.title, deskripsi: item.description})) : content.legacyPengaturan?.caraPesan,
-    alamatKantor: content.contact?.officeAddress || content.footer?.officeAddress || content.legacyPengaturan?.alamatKantor,
-    operatingHours: content.footer?.operatingHours || content.contact?.operatingHours || content.legacyProfil?.jamOperasional || '',
-    copyright: content.footer?.copyrightText || content.legacyPengaturan?.copyright,
-    taglineFooter: content.footer?.companyDescription ? [content.footer.companyDescription] : content.legacyPengaturan?.taglineFooter,
+    ...legacyPengaturan,
+    nomorWa: contact?.whatsappNumber || legacyPengaturan?.nomorWa,
+    whatsappLink: contact?.whatsappLink,
+    whatsappMessage: contact?.whatsappMessage,
+    teksCta: contact?.whatsappText || hero?.whatsappText || legacyPengaturan?.teksCta,
+    phoneHref: footer?.phone ? `tel:${footer.phone}` : legacyPengaturan?.phoneHref,
+    phoneDisplay: footer?.phone || legacyPengaturan?.phoneDisplay,
+    linkPlayStore: contact?.playStoreLink || legacyPengaturan?.linkPlayStore,
+    keunggulan: advantages?.length ? advantages.map(mapAdvantage) : legacyPengaturan?.keunggulan,
+    caraPesan: howToOrder?.length ? howToOrder.map(mapHowToOrderStep) : legacyPengaturan?.caraPesan,
+    alamatKantor: contact?.officeAddress || footer?.officeAddress || legacyProfil?.alamatKantor,
+    operatingHours: footer?.operatingHours || contact?.operatingHours || legacyProfil?.jamOperasional || '',
+    copyright: footer?.copyrightText || legacyPengaturan?.copyright,
+    taglineFooter: footer?.companyDescription ? [footer.companyDescription] : legacyPengaturan?.taglineFooter,
   },
-  footer: content.footer,
+  footer,
 }
+
+const faviconUrl = safeSanityAssetUrl(siteIdentity?.favicon?.asset?.url)
 ---
 <!doctype html>
 <html lang="id" class="scroll-smooth">
@@ -80,8 +127,13 @@ const sanityData = {
     <title>Harles Jujug — Bisa Jujug Apa Bae!</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    {safeSanityAssetUrl(content.siteIdentity?.favicon?.asset?.url) ? <link rel="icon" href={safeSanityAssetUrl(content.siteIdentity?.favicon?.asset?.url)} /> : null}
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    {faviconUrl ? (
+      <link rel="icon" href={faviconUrl} />
+    ) : null}
   </head>
   <body>
     <LandingPage client:load sanityData={sanityData} />
