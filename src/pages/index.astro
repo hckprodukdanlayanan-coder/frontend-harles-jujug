@@ -15,7 +15,7 @@ const HOME_QUERY = `{
   "howToOrder": *[_type == "howToOrder"] | order(order asc, _createdAt asc){_key, stepNumber, title, description, order},
   "testimonials": *[_type == "testimonial" && coalesce(isVisible, true)] | order(_createdAt asc){_key, customerName, driverName, labelMitra, serviceName, comment, rating, isVisible},
   "contact": *[_type == "contact"] | order(_updatedAt desc)[0]{whatsappNumber, whatsappLink, whatsappMessage, whatsappText, officeAddress, operatingHours, playStoreLink, playStoreText, facebookLink},
-  "siteIdentity": *[_type == "siteIdentity"] | order(_updatedAt desc)[0]{headerLogo, favicon{..., asset->{url}}},
+  "siteIdentity": *[_type == "siteIdentity"] | order(_updatedAt desc)[0]{headerLogo, tutorialVideoUrl, favicon{..., asset->{url}}},
   "footer": *[_type == "footer"] | order(_updatedAt desc)[0]{footerLogo, companyName, companyDescription, officeTitle, officeName, officeAddress, operatingHours, phone, email, mapsLink, copyrightText, copyrightYear},
 }`
 
@@ -136,6 +136,6 @@ const faviconUrl = safeSanityAssetUrl(siteIdentity?.favicon?.asset?.url)
     ) : null}
   </head>
   <body>
-    <LandingPage client:load sanityData={sanityData} />
+    <LandingPage client:load sanityData={{...sanityData, siteIdentity}} />
   </body>
 </html>
