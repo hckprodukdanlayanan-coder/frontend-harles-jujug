@@ -299,6 +299,20 @@ em { color: #087f79; font-style: normal; }
   }
 }
 
+/* Match the tutorial card to the site's primary typography. */
+.how-section .tutorial-video,
+.how-section .tutorial-video-heading,
+.how-section .tutorial-video-heading h3,
+.how-section .tutorial-video-heading p {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+@media (max-width: 800px) {
+  .how-section .how-slogan {
+    display: none !important;
+  }
+}
+
 
 @media (max-width: 800px) {
   .nav-whatsapp { display: inline-flex; }
