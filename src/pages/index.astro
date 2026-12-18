@@ -123,6 +123,12 @@ const faviconUrl = safeSanityAssetUrl(siteIdentity?.favicon?.asset?.url)
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-KRZNH9PC"></script>
     <meta name="description" content="Harles Jujug — Bisa Jujug Apa Bae!" />
     <title>Harles Jujug — Bisa Jujug Apa Bae!</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
